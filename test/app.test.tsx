@@ -52,6 +52,16 @@ function start() {
   };
   return { user, search, container };
 }
+it("keeps movies visible while loading the next page of the same search", async () => {
+  get
+    .mockResolvedValueOnce({ data: { results: [movie], total_pages: 2 } })
+    .mockImplementationOnce(() => new Promise(() => {}));
+  const { user, search } = start();
+  await search("arrival");
+  await user.click(await screen.findByText("2"));
+  expect(get).toHaveBeenCalledTimes(2);
+  expect(screen.getByText(movie.title)).toBeTruthy();
+});
 it("rejects empty searches and reports no results", async () => {
   get.mockResolvedValue({ data: { results: [] } });
   const { search } = start();

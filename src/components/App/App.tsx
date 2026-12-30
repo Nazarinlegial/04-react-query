@@ -26,6 +26,8 @@ export default function App() {
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["movies", query, page],
     queryFn: ({ signal }) => fetchMovies(query, page, signal),
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[1] === query ? previousData : undefined,
     enabled: Boolean(query),
   });
   const movies = data?.results ?? [];
