@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import ReactPaginate from "react-paginate";
+import Paginate from "react-paginate";
 import toast, { Toaster } from "react-hot-toast";
 import type { Movie } from "../../types/movie";
 import { fetchMovies } from "../../services/movieService";
@@ -10,6 +10,14 @@ import MovieModal from "../MovieModal/MovieModal";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import css from "./App.module.css";
+
+// The production build can wrap the CommonJS component in a default export.
+function resolvePaginate(
+  component: typeof Paginate | { default: typeof Paginate },
+) {
+  return typeof component === "function" ? component : component.default;
+}
+const ReactPaginate = resolvePaginate(Paginate);
 
 export default function App() {
   const [query, setQuery] = useState("");
